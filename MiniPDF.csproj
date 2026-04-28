@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MiniPDF</AssemblyName>
+    <RootNamespace>MiniPDF</RootNamespace>
+    <ApplicationIcon></ApplicationIcon>
+    <Version>1.0.0</Version>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PdfiumViewer" Version="2.13.0" />
+    <PackageReference Include="PdfiumViewer.Native.x86_64.v8-xfa" Version="2018.4.8.256" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- pdfium.dll is a native library that cannot be bundled into the single-file exe;
+       copy it next to the exe after publish so it's always found at runtime. -->
+  <Target Name="CopyPdfium" AfterTargets="Publish">
+    <ItemGroup>
+      <PdfiumDll Include="$(PublishDir)..\x64\pdfium.dll"/>
+    </ItemGroup>
+    <Copy SourceFiles="@(PdfiumDll)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true"/>
+  </Target>
+
+</Project>
